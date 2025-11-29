@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini Image Gallery</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#020617;color:#e5e7eb;padding:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+img{width:100%;border-radius:12px;cursor:pointer;display:block}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.9);display:none;align-items:center;justify-content:center;z-index:10}
+.overlay.open{display:flex}
+.overlay img{max-width:90vw;max-height:90vh;border-radius:16px}
+</style>
+</head>
+<body>
+<h1>Mini Image Gallery</h1>
+<p>Click a thumbnail to open a simple lightbox.</p>
+<div class="grid" id="grid"></div>
+<div class="overlay" id="overlay"><img id="big" alt=""></div>
+<script>
+const urls = [
+  "https://picsum.photos/seed/1/400/300",
+  "https://picsum.photos/seed/2/400/300",
+  "https://picsum.photos/seed/3/400/300",
+  "https://picsum.photos/seed/4/400/300",
+  "https://picsum.photos/seed/5/400/300",
+  "https://picsum.photos/seed/6/400/300"
+];
+const grid = document.getElementById('grid');
+const overlay = document.getElementById('overlay');
+const big = document.getElementById('big');
+urls.forEach(src => {
+  const img = document.createElement('img');
+  img.src = src;
+  img.addEventListener('click', () => {
+    big.src = src;
+    overlay.classList.add('open');
+  });
+  grid.appendChild(img);
+});
+overlay.addEventListener('click', () => overlay.classList.remove('open'));
+</script>
+</body>
+</html>
